@@ -1,0 +1,16 @@
+/*.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Access-Control-Allow-Headers: Content-Type
+
+/*.js
+  Access-Control-Allow-Origin: *
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
+
+/bridge/*
+  Access-Control-Allow-Origin: *
+
+/runtime/*
+  Access-Control-Allow-Origin: *

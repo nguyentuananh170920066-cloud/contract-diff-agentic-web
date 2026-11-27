@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "contract_diff",
+      "front_man": "contract_diff_assistant",
+      "aliases": [
+        "contract_diff",
+        "contract_diff_assistant"
+      ],
+      "url": "contract_diff"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

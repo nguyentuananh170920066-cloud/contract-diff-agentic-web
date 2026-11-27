@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContractDiff — OpenAPI, JSON Schema &amp; Agentic Manifest Auditor</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <p class="eyebrow">Open Agentic Web · MVP Profile 0.3</p>
+        <h1>ContractDiff</h1>
+        <p class="subtitle">Deterministic OpenAPI 3.0, JSON Schema &amp; <code>agent-manifest.json</code> compatibility auditor — runs 100% in your browser, zero server required.</p>
+      </div>
+      <div class="badges">
+        <span id="semver-badge" class="badge">SemVer: MAJOR</span>
+        <span class="badge badge-muted">Risk <strong id="risk-score">0/100</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card workbench" aria-labelledby="workbench-heading">
+      <div class="toolbar">
+        <div>
+          <h2 id="workbench-heading">Contract Comparison Workbench</h2>
+          <p id="diff-summary" class="muted">Ready</p>
+        </div>
+        <div class="toolbar-actions">
+          <label for="preset-select" class="sr-only">Load preset</label>
+          <select id="preset-select"></select>
+          <button id="run-diff-btn" type="button" class="btn btn-primary">Run Diff</button>
+          <button id="promote-btn" type="button" class="btn btn-secondary">Promote Candidate → Baseline</button>
+        </div>
+      </div>
+
+      <div class="peer-loader">
+        <label for="peer-url-input">Fetch CORS-enabled peer <code>agent-manifest.json</code>:</label>
+        <div class="peer-row">
+          <input id="peer-url-input" type="url" placeholder="https://example.pages.dev/agent-manifest.json">
+          <button id="fetch-peer-btn" type="button" class="btn btn-secondary">Load Peer Manifest</button>
+        </div>
+      </div>
+
+      <p id="page-status" class="status-line" role="status">Loaded default OpenAPI preset.</p>
+
+      <div class="editors">
+        <div class="editor-col">
+          <label for="baseline-input">Baseline Contract (JSON)</label>
+          <textarea id="baseline-input" rows="14" spellcheck="false"></textarea>
+        </div>
+        <div class="editor-col">
+          <label for="candidate-input">Candidate Contract (JSON)</label>
+          <textarea id="candidate-input" rows="14" spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div>
+          <h3>Compatibility Findings</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th>Severity</th>
+                  <th>Bump</th>
+                  <th>Path</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="findings-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <aside>
+          <h3>Migration Checklist</h3>
+          <ul id="migration-checklist" class="checklist"></ul>
+          <div class="export-box">
+            <button id="export-md-btn" type="button" class="btn btn-secondary">Refresh Markdown Report</button>
+            <textarea id="markdown-output" rows="7" readonly aria-label="Markdown audit report"></textarea>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask ContractDiff</h2>
+      <p>Analyze breaking API or agentic-manifest changes, inspect rules CD-001..CD-012, load presets, or promote a verified candidate to baseline.</p>
+      <p class="assistant-note">Your messages and the specs loaded on this page go to the LLM provider you choose in the settings below. You confirm baseline promotion before it happens. Private release-gate notes stay in local <code>sly_data</code> and are never sent over the peer bridge.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>Open Agentic Web MVP Profile 0.3 · Manifest: <a href="agent-manifest.json">agent-manifest.json</a> · Network: <a href="contract_diff.network.json">contract_diff.network.json</a> · Peer Bridge: <a href="bridge/action-bridge.html">bridge/action-bridge.html</a></p>
+  </footer>
+</body>
+</html>

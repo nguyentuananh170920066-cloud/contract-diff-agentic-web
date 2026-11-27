@@ -1,0 +1,83 @@
+{
+  "brand": "ContractDiff Assistant",
+  "networks": [
+    {
+      "name": "contract_diff",
+      "front_man": "contract_diff_assistant",
+      "hocon": "./contract_diff.network.json",
+      "description": "Compare OpenAPI 3.0, JSON Schema, and agent-manifest.json specs for breaking changes and SemVer impact in your browser.",
+      "tags": [
+        "agentified-website",
+        "developer-tools",
+        "api-compatibility",
+        "mvp-0.3"
+      ],
+      "sample_queries": [
+        "What breaking changes exist in the currently loaded contracts, and what SemVer bump is recommended?",
+        "Load the agent_manifest_v03 preset and explain why peer_policy and allowed_peers triggered warnings.",
+        "Promote the current candidate contract to become the new baseline with release note v2.0 approved.",
+        "Can you deploy this new OpenAPI spec directly to our production API gateway?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs locally in browser and exposes read-only diff tools to peer origins via bridge/action-bridge.html."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "contract_diff",
+    "front_man": "contract_diff_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "contract_diff",
+        "front_man": "contract_diff_assistant",
+        "aliases": [
+          "contract_diff",
+          "contract_diff_assistant"
+        ],
+        "url": "contract_diff"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_diff_state",
+      "load_preset",
+      "set_specs",
+      "run_diff",
+      "inspect_rule",
+      "promote_candidate_to_baseline"
+    ]
+  }
+}
