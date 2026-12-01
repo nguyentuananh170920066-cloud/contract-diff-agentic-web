@@ -5,17 +5,23 @@
       "name": "contract_diff",
       "front_man": "contract_diff_assistant",
       "hocon": "./contract_diff.network.json",
-      "description": "Compare OpenAPI 3.0, JSON Schema, and agent-manifest.json specs for breaking changes and SemVer impact in your browser.",
+      "description": "Compare OpenAPI 3.0, JSON Schema, and agent-manifest.json specs for breaking changes and SemVer impact in your browser. 12 deterministic rules (CD-001–CD-012), zero API key required.",
       "tags": [
         "agentified-website",
         "developer-tools",
         "api-compatibility",
+        "openapi",
+        "json-schema",
         "mvp-0.3"
       ],
       "sample_queries": [
         "What breaking changes exist in the currently loaded contracts, and what SemVer bump is recommended?",
         "Load the agent_manifest_v03 preset and explain why peer_policy and allowed_peers triggered warnings.",
-        "Promote the current candidate contract to become the new baseline with release note v2.0 approved.",
+        "Promote the current candidate contract to become the new baseline with release note 'v2.0 approved'.",
+        "Run rule CD-004 against my two OpenAPI specs and show me a migration checklist.",
+        "What is the consumer risk score for the current diff and which findings are BREAKING vs NON_BREAKING?",
+        "Inspect rule CD-008 and explain what peer origin trust widening means in an agentic web context.",
+        "Compare these two JSON Schema event contracts and tell me if the changes are backward-compatible.",
         "Can you deploy this new OpenAPI spec directly to our production API gateway?"
       ]
     }
@@ -79,5 +85,12 @@
       "inspect_rule",
       "promote_candidate_to_baseline"
     ]
+  },
+  "capabilities": {
+    "formats": ["openapi-3.0", "json-schema-draft-2020-12", "agent-manifest-mvp-0.3", "generic-json"],
+    "rules": ["CD-001","CD-002","CD-003","CD-004","CD-005","CD-006","CD-007","CD-008","CD-009","CD-010","CD-011","CD-012"],
+    "semver_bumps": ["MAJOR","MINOR","PATCH","NONE"],
+    "offline_capable": true,
+    "byok_providers": ["otari", "openrouter", "openai-compatible", "ollama"]
   }
 }
